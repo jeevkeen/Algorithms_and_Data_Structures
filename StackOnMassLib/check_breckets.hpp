@@ -1,35 +1,35 @@
-#pragma once
+#ifndef STACKONMASSLIB_CHECK_BRECKETS_HPP_
+#define STACKONMASSLIB_CHECK_BRECKETS_HPP_
 
-#ifndef CHECK_BRECKETS_HPP
-#define CHECK_BRECKETS_HPP
-
+#include <stdexcept>
 #include <string>
-#include "StackOnMass.hpp"
+
+#include "../StackOnMassLib/StackOnMass.hpp"
 
 inline bool check_breckets(const std::string& str) {
-    StackOnMass::TStackOnMass<char> stack(str.size() > 0 ? str.size() : 1);
+  StackOnMass::TStackOnMass<char> stack(str.size() > 0 ? str.size() : 1);
 
-    for (char ch : str) {
-        if (ch == '(' || ch == '[' || ch == '{') {
-            try {
-                stack.push(ch);
-            } catch (const std::overflow_error&) {
-                return false;
-            }
-        } else if (ch == ')' || ch == ']' || ch == '}') {
-            if (stack.is_empty()) {
-                return false;
-            }
-            char top = stack.pop();
-            if ((ch == ')' && top != '(') ||
-                (ch == ']' && top != '[') ||
-                (ch == '}' && top != '{')) {
-                return false;
-            }
-        }
+  for (char ch : str) {
+    if (ch == '(' || ch == '[' || ch == '{') {
+      try {
+        stack.push(ch);
+      } catch (const std::overflow_error&) {
+        return false;
+      }
+    } else if (ch == ')' || ch == ']' || ch == '}') {
+      if (stack.is_empty()) {
+        return false;
+      }
+      char top = stack.pop();
+      if ((ch == ')' && top != '(') ||
+          (ch == ']' && top != '[') ||
+          (ch == '}' && top != '{')) {
+        return false;
+      }
     }
+  }
 
-    return stack.is_empty();
+  return stack.is_empty();
 }
 
-#endif  // CHECK_BRECKETS_HPP
+#endif  // STACKONMASSLIB_CHECK_BRECKETS_HPP_
