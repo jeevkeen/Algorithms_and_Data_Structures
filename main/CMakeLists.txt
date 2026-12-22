@@ -1,3 +1,13 @@
 create_executable_project(Application)
 
 target_link_libraries(Application StackOnMassLib)
+
+target_link_libraries(Application QueueOnMassLib)
+
+target_link_libraries(Application ListLib)
+
+target_link_libraries(Application StackOnListLib)
+
+target_link_libraries(Application QueueOnListLib)
+
+target_link_libraries(Application DoubleLinkedListLib)

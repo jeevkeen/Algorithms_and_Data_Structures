@@ -11,12 +11,12 @@ namespace StackOnMass {
     template <typename T>
     class TStackOnMass {
     private:
-        T* _data; //указатель на димнамический массив в пам€ти, где физически хран€тс€ элементы
+        T* _data;
         size_t _capacity;
-        size_t _top;      //указывает на индекс следующей свободной €чейки и текущее количество элементов в стеке
+        size_t _top;      
 
     public:
-        explicit TStackOnMass(size_t capacity = 10); //explicit вызовет ошибку, если попытаемс€ написать размер через равно
+        explicit TStackOnMass(size_t capacity = 10); 
         TStackOnMass(const TStackOnMass& other);
         TStackOnMass& operator=(const TStackOnMass& other);
         ~TStackOnMass();
@@ -24,7 +24,7 @@ namespace StackOnMass {
         void push(const T& val);
         T pop();
         T& top();
-        const T& top() const; //read-only доступ дл€ случаем, когда происходит вызов неизмен€емого стека (чтобы не было ошибки)
+        const T& top() const; 
 
         inline bool is_empty() const noexcept;
         inline bool is_full() const noexcept;
@@ -51,13 +51,26 @@ namespace StackOnMass {
     template <typename T>
     TStackOnMass<T>& TStackOnMass<T>::operator=(const TStackOnMass<T>& other) {
         if (this != &other) {
-            T* new_data = new T[other._capacity];
+            T* new_data;
+            
+            if (_capacity != other._capacity)
+            {
+                new_data = new T[other._capacity];
+            }
+            else
+            {
+                new_data = _data;
+            }
             for (size_t i = 0; i < other._top; ++i) {
                 new_data[i] = other._data[i];
             }
-            delete[] _data;
 
-            _data = new_data;
+            if (_capacity != other._capacity)
+            {
+                delete[] _data;
+
+                _data = new_data;
+            }
             _capacity = other._capacity;
             _top = other._top;
         }
@@ -113,4 +126,4 @@ namespace StackOnMass {
 
 }
 
-#endif
+#endif //STACK_ON_MASS_HPP
